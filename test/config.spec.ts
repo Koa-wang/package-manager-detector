@@ -6,6 +6,16 @@ vi.mock('node:child_process', () => ({
   execFile: vi.fn(),
 }))
 
+function mockOutputs(outputs: Record<string, string | Error>) {
+  vi.mocked(childProcess.execFile).mockImplementation(((_cmd: string, args: string[], _opts: unknown, cb: (error: Error | null, stdout: string) => void) => {
+    const out = outputs[args.join(' ')]
+    if (out == null || out instanceof Error)
+      cb(out ?? new Error('unexpected command'), '')
+    else
+      cb(null, out)
+  }) as any)
+}
+
 function mockStdout(stdout: string, error: Error | null = null) {
   vi.mocked(childProcess.execFile).mockImplementation(((_cmd: string, _args: string[], _opts: unknown, cb: (error: Error | null, stdout: string) => void) => {
     cb(error, stdout)
@@ -24,7 +34,6 @@ describe('getPackageManagerConfig', () => {
   })
 
   it.each([
-    ['npm', 'npm'],
     ['pnpm', 'pnpm'],
     ['yarn', 'yarn'],
   ] as const)('reads save-exact for %s', async (agent, command) => {
@@ -36,6 +45,36 @@ describe('getPackageManagerConfig', () => {
       expect.objectContaining({ cwd: '/project' }),
       expect.any(Function),
     )
+  })
+
+  it('reads npm config from the root reported by npm prefix', async () => {
+    mockOutputs({
+      'prefix': '/repo\n',
+      'config get save-exact': 'true\n',
+    })
+    expect(await getPackageManagerConfig('npm', { cwd: '/repo/packages/a' })).toEqual({ saveExact: true })
+    expect(childProcess.execFile).toHaveBeenNthCalledWith(
+      1,
+      'npm',
+      ['prefix'],
+      expect.objectContaining({ cwd: '/repo/packages/a' }),
+      expect.any(Function),
+    )
+    expect(childProcess.execFile).toHaveBeenNthCalledWith(
+      2,
+      'npm',
+      ['config', 'get', 'save-exact'],
+      expect.objectContaining({ cwd: '/repo' }),
+      expect.any(Function),
+    )
+  })
+
+  it('returns an empty npm config when npm prefix fails', async () => {
+    mockOutputs({
+      prefix: new Error('not found'),
+    })
+    expect(await getPackageManagerConfig('npm')).toEqual({})
+    expect(childProcess.execFile).toHaveBeenCalledTimes(1)
   })
 
   it('returns an empty config when save-exact is not set', async () => {
