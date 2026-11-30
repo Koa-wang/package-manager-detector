@@ -65,8 +65,10 @@ const READERS: Partial<Record<Agent, ConfigReader>> = {
     args: ['config', 'get', 'save-exact'],
     parse: saveExactBoolean,
   },
+  // Not verified against a real Rush repo. `rush-pnpm` matches the command table
+  // and supplies Rush's pnpm context; if it rejects `config`, this returns `{}`.
   'pnpm-rush': {
-    command: 'pnpm',
+    command: 'rush-pnpm',
     args: ['config', 'get', 'save-exact'],
     parse: saveExactBoolean,
   },

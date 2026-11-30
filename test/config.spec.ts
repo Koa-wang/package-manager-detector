@@ -35,6 +35,7 @@ describe('getPackageManagerConfig', () => {
 
   it.each([
     ['pnpm', 'pnpm'],
+    ['pnpm-rush', 'rush-pnpm'],
     ['yarn', 'yarn'],
   ] as const)('reads save-exact for %s', async (agent, command) => {
     mockStdout('true\n')
