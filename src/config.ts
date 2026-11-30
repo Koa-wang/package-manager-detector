@@ -1,4 +1,4 @@
-import type { Agent } from './types'
+import type { Agent } from './types.ts'
 import { execSync } from 'node:child_process'
 import process from 'node:process'
 

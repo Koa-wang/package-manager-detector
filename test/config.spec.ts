@@ -1,7 +1,7 @@
 import * as childProcess from 'node:child_process'
 import { describe, expect, it, vi } from 'vitest'
-import { resolveCommand } from '../src/commands'
-import { detectConfigFlags } from '../src/config'
+import { resolveCommand } from '../src/commands.ts'
+import { detectConfigFlags } from '../src/config.ts'
 
 vi.mock('node:child_process', () => ({
   execSync: vi.fn(),
