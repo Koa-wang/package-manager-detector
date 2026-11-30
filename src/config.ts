@@ -11,14 +11,23 @@ const CONFIG_APPLICABLE_COMMANDS = ['add', 'global']
 function getConfigCommand(agent: Agent): { command: string, args: string[] } | null {
   switch (agent) {
     case 'npm':
-      return { command: 'npm', args: ['config', 'get', 'save-exact'] }
+      return {
+        command: 'npm',
+        args: ['config', 'get', 'save-exact'],
+      }
     case 'pnpm':
     case 'pnpm@6':
     case 'pnpm-rush':
-      return { command: 'pnpm', args: ['config', 'get', 'save-exact'] }
+      return {
+        command: 'pnpm',
+        args: ['config', 'get', 'save-exact'],
+      }
     case 'yarn':
     case 'yarn@berry':
-      return { command: 'yarn', args: ['config', 'get', 'save-exact'] }
+      return {
+        command: 'yarn',
+        args: ['config', 'get', 'save-exact'],
+      }
     default:
       return null
   }
