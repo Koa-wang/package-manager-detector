@@ -18,9 +18,6 @@ export interface AgentCommands {
   "uninstall": AgentCommandValue;
   "global_uninstall": AgentCommandValue;
 }
-export interface ConfigFlags {
-  saveExact?: boolean;
-}
 export interface DetectOptions {
   cwd?: string;
   strategies?: DetectStrategy[];
@@ -33,15 +30,20 @@ export interface DetectResult {
   agent: Agent;
   version?: string;
 }
+export interface GetPackageManagerConfigOptions {
+  cwd?: string;
+}
+export interface PackageManagerConfig {
+  saveExact?: boolean;
+}
 export interface ResolveCommandOptions {
   ignoreWorkspaceRootCheck?: boolean;
   minimumReleaseAge?: number;
-  includeConfigFlags?: boolean;
+  saveExact?: boolean;
 }
 export interface ResolvedCommand {
   command: string;
   args: string[];
-  configArgs?: string[];
 }
 // #endregion
 
@@ -56,8 +58,7 @@ export type DetectStrategy = "lockfile" | "packageManager-field" | "devEngines-f
 // #region Functions
 export declare function constructCommand(_: AgentCommandValue, _: string[]): ResolvedCommand | null;
 export declare function detect(_?: DetectOptions): Promise<DetectResult | null>;
-export declare function detectConfigFlags(_: Agent, _?: string): ConfigFlags;
-export declare function getConfigFlags(_: Agent, _: string, _?: string): string[];
+export declare function getPackageManagerConfig(_: Agent, _?: GetPackageManagerConfigOptions): Promise<PackageManagerConfig>;
 export declare function getUserAgent(): AgentName | null;
 export declare function resolveCommand(_: Agent, _: Command, _: string[], _?: ResolveCommandOptions): ResolvedCommand | null;
 // #endregion

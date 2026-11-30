@@ -1,5 +1,6 @@
 export { COMMANDS, constructCommand, resolveCommand } from './commands.ts'
-export * from './config.ts'
+export { getPackageManagerConfig } from './config.ts'
+export type { GetPackageManagerConfigOptions } from './config.ts'
 export * from './constants.ts'
 export { detect, getUserAgent } from './detect.ts'
 export type * from './types.ts'

@@ -4,8 +4,7 @@
 // #region Functions
 export function constructCommand(_, _) {}
 export async function detect(_) {}
-export function detectConfigFlags(_, _) {}
-export function getConfigFlags(_, _, _) {}
+export async function getPackageManagerConfig(_, _) {}
 export function getUserAgent() {}
 export function resolveCommand(_, _, _, _) {}
 // #endregion

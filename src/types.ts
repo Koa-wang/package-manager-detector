@@ -31,10 +31,6 @@ export interface ResolvedCommand {
    * Arguments for the CLI command, merged with user arguments.
    */
   args: string[]
-  /**
-   * Configuration-derived flags when `includeConfigFlags` is enabled.
-   */
-  configArgs?: string[]
 }
 
 export interface ResolveCommandOptions {
@@ -52,11 +48,25 @@ export interface ResolveCommandOptions {
    */
   minimumReleaseAge?: number
   /**
-   * When enabled, detect package manager configuration and include derived flags
-   * in the `configArgs` field of the returned command.
+   * Save the exact version instead of a range on `add`, converted to each
+   * agent's own flag (`--save-exact` or `--exact`).
+   *
+   * Pass the value yourself, or read it from the package manager config with
+   * `getPackageManagerConfig()` from `package-manager-detector/config`.
+   * Ignored for agents without a known flag.
    * @default false
    */
-  includeConfigFlags?: boolean
+  saveExact?: boolean
+}
+
+/**
+ * Package manager settings that map to `resolveCommand` options.
+ */
+export interface PackageManagerConfig {
+  /**
+   * Whether the package manager is set to save exact versions.
+   */
+  saveExact?: boolean
 }
 
 export type DetectStrategy = 'lockfile' | 'packageManager-field' | 'devEngines-field' | 'install-metadata'

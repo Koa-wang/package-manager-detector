@@ -6,7 +6,6 @@ import type {
   ResolveCommandOptions,
   ResolvedCommand,
 } from './types.ts'
-import { getConfigFlags } from './config.ts'
 
 /**
  * Split `run` arguments around the script name for package managers that
@@ -296,6 +295,17 @@ const WORKSPACE_ROOT_CHECK_COMMANDS: Partial<Record<Agent, Command[]>> = {
   'pnpm-rush': ['add'],
 }
 
+// deno, aube, nub and upm are left out until their flag is confirmed.
+const SAVE_EXACT_FLAGS: Partial<Record<Agent, string>> = {
+  'npm': '--save-exact',
+  'yarn': '--exact',
+  'yarn@berry': '--exact',
+  'pnpm': '--save-exact',
+  'pnpm@6': '--save-exact',
+  'pnpm-rush': '--save-exact',
+  'bun': '--exact',
+}
+
 // yarn (env/config only), aube (env/config only) and pnpm@6 have no CLI flag for this.
 const MINIMUM_RELEASE_AGE_FLAGS: Partial<Record<Agent, { commands: Command[], flag: (minutes: number) => string }>> = {
   'npm': {
@@ -390,19 +400,11 @@ export function resolveCommand(agent: Agent, command: Command, args: string[], o
     ]
   }
 
-  const resolved = constructCommand(value, args)
-  if (!resolved)
-    return null
-
-  // Add config flags if requested
-  if (options.includeConfigFlags) {
-    const configArgs = getConfigFlags(agent, command)
-    if (configArgs.length > 0) {
-      resolved.configArgs = configArgs
-    }
+  const saveExactFlag = SAVE_EXACT_FLAGS[agent]
+  if (options.saveExact && saveExactFlag && command === 'add') {
+    args = [saveExactFlag, ...args]
   }
-
-  return resolved
+  return constructCommand(value, args)
 }
 
 /**
