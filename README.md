@@ -105,7 +105,7 @@ console.log(`Detected the ${pm.agent} package manager. You can run a install wit
 import { resolveCommand } from 'package-manager-detector/commands'
 import { getPackageManagerConfig } from 'package-manager-detector/config'
 
-const config = await getPackageManagerConfig('pnpm', { cwd }) // { saveExact: true } when `save-exact=true`
+const config = await getPackageManagerConfig('pnpm') // { saveExact: true } when save-exact is set
 resolveCommand('pnpm', 'add', ['vite'], { ...config }) // { command: 'pnpm', args: ['add', '--save-exact', 'vite'] }
 ```
 
