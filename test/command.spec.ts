@@ -364,3 +364,12 @@ describe('saveExact', () => {
     })
   })
 })
+
+describe('bun dedupe', () => {
+  it('resolves to the native bun dedupe command', () => {
+    expect(resolveCommand('bun', 'dedupe', [])).toEqual({
+      command: 'bun',
+      args: ['dedupe'],
+    })
+  })
+})
